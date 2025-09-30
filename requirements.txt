@@ -1,0 +1,9 @@
+streamlit>=1.18
+opencv-python-headless>=4.7
+Pillow>=9.0
+requests>=2.28
+python-dotenv>=1.0
+numpy>=1.23
+imageio-ffmpeg>=0.4.8
+transformers>=4.30
+torch

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Upload Video</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Upload Video</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data" class="form-center">
+      <input type="file" name="video" accept="video/*" required />
+      <button type="submit">Upload & Analyze</button>
+    </form>
+
+    {% if uploaded_filename is defined %}
+      <div class="result" aria-live="polite">
+        <div class="upload-card" role="status">
+          <div style="width:100%; text-align:center;">
+            <strong>Uploaded file</strong>
+            <div class="file-path">{{ uploaded_filename }}</div>
+          </div>
+        </div>
+
+        {% if detected is defined %}
+          <div class="result-card" style="justify-content:center; text-align:center;">
+            <div class="status-dot {% if detected %}status-green{% else %}status-orange{% endif %}"></div>
+            <div class="result-text">
+              {% if detected %}
+                Suspicious activity detected.
+              {% else %}
+                No suspicious activity detected.
+              {% endif %}
+            </div>
+          </div>
+
+          {% if alert_url %}
+            <div class="alert-image" style="display:flex; justify-content:center;">
+              <img src="{{ alert_url }}" alt="alert image"/>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

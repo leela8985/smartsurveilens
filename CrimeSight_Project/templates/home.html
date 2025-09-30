@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Surveillance Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .home-card{ display:flex; flex-direction:column; gap:18px; align-items:center; padding:36px; border-radius:14px; background:rgba(255,255,255,0.02); max-width:980px; margin:40px auto; text-align:center;}
+    .home-actions{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .btn{ padding:16px 28px; border-radius:14px; font-weight:800; cursor:pointer; text-decoration:none; color:#081122; background:linear-gradient(90deg,#ff6b6b,#6be4ff); box-shadow:0 14px 36px rgba(2,6,23,0.38); font-size:16px; min-width:200px; height:56px; display:inline-flex; align-items:center; justify-content:center; }
+    .muted{ color:var(--muted); font-size:14px; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="home-card">
+      <h1>Smart Surveillance</h1>
+      <p class="muted">Upload videos to analyze for suspicious activity or view the live detector.</p>
+
+      <div class="home-actions">
+        <a class="btn" href="{{ url_for('upload_file') }}">Analyze Video</a>
+        <a class="btn" href="{{ url_for('live_page') }}?obj=1">Live (Person Detection)</a>
+        <a class="btn" href="{{ url_for('live_page') }}?gest=1">Live (Gestures)</a>
+        <a class="btn" href="{{ url_for('image2text') }}">Image → Text</a>
+      </div>
+
+      <p class="muted" style="margin-top:16px;">
+        
+      </p>
+    </div>
+  </div>
+</body>
+</html>

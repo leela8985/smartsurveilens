@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Image → Text</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .form-center{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+    input[type="url"]{ width:70%; max-width:760px; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:var(--muted); }
+    .result-box{ margin-top:18px; padding:16px; border-radius:10px; background:rgba(255,255,255,0.03); width:80%; max-width:920px; color:#e6eef8; }
+    .error{ color:#ff8b8b; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Image → Text</h1>
+
+    <form method="post" class="form-center" novalidate>
+      <input type="url" name="image_url" placeholder="Paste public image URL (required)" value="{{ image_url or '' }}" required />
+      <div style="display:flex; gap:12px;">
+        <button type="submit" class="btn">Generate Text</button>
+        <a class="btn" href="{{ url_for('home') }}">Back</a>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="result-box error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+      <div class="result-box">
+        <h3>Result</h3>
+        <pre style="white-space:pre-wrap">{{ result }}</pre>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
